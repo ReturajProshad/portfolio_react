@@ -21,7 +21,7 @@ export const personal = {
 };
 
 export const summary =
-  "Software Engineer with production experience since September 2024, owning end-to-end engineering of three concurrent enterprise systems across client, API, and data layers. I build Java/Spring Boot REST services with PostgreSQL, JWT security and versioned migrations, contribute to Node.js services, and ship cross-platform apps with Flutter. Track record spans a multi-backend abstraction layer, offline-first sync with LWW and OR-Set CRDT conflict resolution, a metadata-driven engine behind 90+ forms, and a solo-built Play Store app with 50K+ downloads. Author of two open-source Dart packages, ICPC Regional contestant, 1,100+ problems solved. I use AI coding assistants (Claude Code, GitHub Copilot) to move faster and review every line for correctness, security and maintainability.";
+  "Software Engineer with production experience since September 2024, currently building the Voice360 social app at Global360Ventures (Stories with video pre-warming, an in-app Marketplace). Before that I owned end-to-end engineering of three concurrent enterprise systems at ODCL across client, API, and data layers. I build Java/Spring Boot REST services with PostgreSQL, JWT security and versioned migrations, contribute to Node.js services, and ship cross-platform apps with Flutter. Track record spans a multi-backend abstraction layer, offline-first sync with LWW and OR-Set CRDT conflict resolution, a metadata-driven engine behind 90+ forms, and a solo-built Play Store app with 50K+ downloads. Author of two open-source Dart packages, ICPC Regional contestant, 1,100+ problems solved. I use AI coding assistants (Claude Code, GitHub Copilot) to move faster and review every line for correctness, security and maintainability.";
 
 export const focusAreas = [
   {
@@ -86,14 +86,28 @@ export const skills: Record<string, string[]> = {
 
 export const experiences = [
   {
-    company: "One Direction Companies Limited (ODCL)",
-    role: "Software Engineer",
-    period: "Apr 2025 – Present",
+    company: "Global360Ventures (Voice360)",
+    role: "Mobile Application Developer",
+    period: "Jul 2026 – Present",
     location: "Dhaka, Bangladesh",
     type: "Full-time",
     current: true,
     highlights: [
-      "Owned end-to-end engineering of three concurrent enterprise production systems — Agrotech (Smart Gowala) livestock ERP, FoodExpo self-service POS kiosk, and Shimana border-compliance document platform — across client, API, and data layers",
+      "Built an Instagram/Facebook-style Stories experience with next-story video pre-warming and a multi-layer media caching strategy, enabling near-instant transitions and smooth playback while reducing repeated network fetches",
+      "Building the in-app Marketplace module end to end as its primary developer (in active development): store creation and listing, buyer and seller flows, and a seller verification flow, working closely with the tech lead on architecture",
+      "Designed a configuration-driven, schema-based architecture that dynamically generates category-specific filter drawers, listing screens and add-item forms, so new categories can be added through configuration alone",
+    ],
+    tags: ["Flutter", "Riverpod", "Video Caching", "Media Preloading", "Schema-Driven UI", "Marketplace"],
+  },
+  {
+    company: "One Direction Companies Limited (ODCL)",
+    role: "Software Engineer",
+    period: "Apr 2025 – Jun 2026",
+    location: "Dhaka, Bangladesh",
+    type: "Full-time",
+    current: false,
+    highlights: [
+      "Owned end-to-end engineering of three concurrent enterprise production systems — Agrotech livestock ERP, FoodExpo self-service POS kiosk, and Shimana enterprise document management platform — across client, API, and data layers",
       "Architected a multi-backend abstraction layer (Factory pattern) so one codebase runs against Firebase Firestore, direct PostgreSQL, or Spring Boot microservices, selected by build configuration with domain and UI layers unchanged",
       "Built a metadata-driven rendering engine generating 90+ forms from JSON schema, cutting manual form development by 90% — later extracted and open-sourced as rj_form_engine",
       "Implemented JWT authentication (access + refresh tokens with interceptor-based renewal) and dynamic RBAC, enforcing module-level permissions across 30+ feature modules from a single codebase",
@@ -138,6 +152,7 @@ export const experiences = [
 export const projects = [
   {
     id: "eztrainz",
+    assessment: true,
     title: "EZTrainz",
     subtitle: "Offline-First Learning Platform — Full-Stack",
     description:
@@ -176,14 +191,15 @@ export const projects = [
     featured: true,
     type: "opensource",
     stats: [
-      { label: "Field Types", value: "14" },
+      { label: "Field Types", value: "16" },
       { label: "Validators", value: "25+" },
-      { label: "Automated Tests", value: "55+" },
+      { label: "Automated Tests", value: "90+" },
       { label: "Runtime Deps", value: "1" },
     ],
     details: [
       "Field dependencies modelled as a graph: one change clears dependents and recomputes chained derivations (A → B → C) in a single pass, with visited-set guards against cycles",
       "Async, cascading data sources with label shadowing, so business rules read human-readable values without extra lookups",
+      "Repeatable group field (v1.1.0) for add/remove rows such as invoice line items: per-row derived values, grand-total roll-ups, per-row validation, and stable row IDs so errors stay on the correct row",
       "Framework-agnostic FormController (Provider, Riverpod, Bloc, GetX) with immutable state updates",
       "Unit + widget tests for the controller, cascade resolution and responsive 12-column grid; only image_picker beyond the Flutter SDK",
     ],
@@ -218,6 +234,10 @@ export const projects = [
     links: {
       playstore: "https://play.google.com/store/apps/details?id=com.returaj.amarBabu",
     },
+    video: {
+      youtubeId: "QEOIQSv50WU",
+      title: "Amar Babu: Pregnancy Week by Week in Bangla",
+    },
     featured: true,
     type: "production",
     stats: [
@@ -235,6 +255,7 @@ export const projects = [
   },
   {
     id: "fieldops",
+    assessment: true,
     title: "FieldOps",
     subtitle: "Offline-First Field Service App — Native Location & Per-Field Merge",
     description:
@@ -302,7 +323,34 @@ export const projects = [
     type: "backend",
   },
   {
+    id: "notice-101",
+    assessment: true,
+    title: "Notice 101",
+    subtitle: "Notice Board App — Technical Assessment (10 Minute School)",
+    description:
+      "A single-screen notice board where unread notices stand out, tapping one opens it in place and marks it read instantly, and a failed save rolls back kindly with Retry.",
+    achievement: "Optimistic updates with rollback and a double-tap guard · 69 automated tests",
+    tags: ["Flutter", "Riverpod", "Dio", "Clean Architecture", "freezed", "i18n"],
+    links: {
+      github: "https://github.com/ReturajProshad/notice_101",
+    },
+    featured: false,
+    type: "mobile",
+    stats: [
+      { label: "Tests", value: "69" },
+      { label: "Languages", value: "EN/BN" },
+      { label: "Bonus features", value: "3" },
+    ],
+    details: [
+      "Feature-first Clean Architecture: Riverpod 3 codegen, go_router, Dio with a mock HTTP adapter, freezed; screens never import the data layer",
+      "Optimistic read / Mark all read with per-item rollback against the latest state, so one failed save never undoes another",
+      "Read and unread state survives restarts (device choice wins over the mock server); English and Bangla (Bangla digits), light and dark mode",
+      "Swipe to toggle read with Undo, category filters, attachment chips, hand-built shimmer skeletons, custom app icon",
+    ],
+  },
+  {
     id: "zavimart",
+    assessment: true,
     title: "ZaviMart",
     subtitle: "E-Commerce App — Technical Assessment",
     description:
@@ -318,9 +366,9 @@ export const projects = [
   {
     id: "enterprise",
     title: "Enterprise Systems",
-    subtitle: "Smart Gowala · FoodExpo · Shimana",
+    subtitle: "Agrotech · FoodExpo · Shimana",
     description:
-      "Three production enterprise apps: livestock management, self-service F&B POS kiosks, and border compliance workflows.",
+      "Three production enterprise apps: livestock management, self-service F&B POS kiosks, and enterprise document management.",
     achievement: "Cross-platform POS with native Win32 APIs + ESC/POS thermal printers",
     tags: ["Flutter", "Windows", "Android", "Win32", "GoRouter", "RBAC"],
     links: {
@@ -398,7 +446,11 @@ export const openSource = {
     },
     {
       title: "Typed schema API",
-      desc: "Factory constructors (FieldMeta.text, .dropdown, .date …) expose only valid options per field — 14 field types, 25+ validators.",
+      desc: "Factory constructors (FieldMeta.text, .dropdown, .date …) expose only valid options per field — 16 field types, 25+ validators.",
+    },
+    {
+      title: "Repeatable groups (v1.1.0)",
+      desc: "Add/remove rows such as invoice line items, with per-row derived values, grand-total roll-ups and per-row validation; stable row IDs keep each error on its own row.",
     },
     {
       title: "Framework-agnostic state",
@@ -410,7 +462,7 @@ export const openSource = {
     },
     {
       title: "Tested & lean",
-      desc: "55+ unit and widget tests cover the controller, cascades and grid; the only dependency beyond Flutter is image_picker.",
+      desc: "90+ unit and widget tests cover the controller, cascades and grid; the only dependency beyond Flutter is image_picker.",
     },
   ],
   snippet: `RjForm(
@@ -489,7 +541,7 @@ export const lensProfiles: Record<Lens, LensProfile> = {
       { label: "C++ / DSA", color: "#00599C", accent: "#3B82C4" },
     ],
     stats: [
-      { value: "2+", label: "Years in Production", color: "rgb(var(--accent))" },
+      { value: "2", label: "Years in Production", color: "rgb(var(--accent))" },
       { value: "3", label: "Enterprise Systems", color: "#8B5CF6" },
       { value: "50K+", label: "App Downloads", color: "rgb(var(--emerald))" },
       { value: "90+", label: "Forms Shipped", color: "#F59E0B" },
@@ -512,9 +564,10 @@ export const lensProfiles: Record<Lens, LensProfile> = {
       "todo-springboot-nextjs",
       "virtual-bookshelf",
       "enterprise",
+      "notice-101",
       "zavimart",
     ],
-    featuredProjects: ["eztrainz", "rj-form-engine", "codehorse", "amar-babu"],
+    featuredProjects: ["rj-form-engine", "codehorse", "amar-babu"],
   },
   flutter: {
     role: "Flutter & Mobile Engineer",
@@ -522,7 +575,7 @@ export const lensProfiles: Record<Lens, LensProfile> = {
     tagline:
       "I build production Flutter apps that work offline, talk to native hardware, and scale across 30+ modules — and package the reusable parts as open source.",
     summary:
-      "Flutter & Mobile Software Engineer building enterprise-grade cross-platform apps for Android, iOS and Windows since 2024. As the sole Flutter developer at ODCL I own three concurrent enterprise systems end to end — designing reusable frameworks, offline-first data layers, and native integrations through Method Channels and Win32. I shipped a Play Store app to 50K+ installs and a Bangla-first companion app with 127 automated tests, and published rj_form_engine and rj_safe_parser on pub.dev. 1,100+ competitive programming problems solved.",
+      "Flutter & Mobile Software Engineer building cross-platform apps for Android, iOS and Windows since 2024. At Global360Ventures I build Voice360, a social app: Stories with next-story video pre-warming and multi-layer media caching, and the in-app Marketplace, which I'm building end to end. Before that, as the sole Flutter developer at ODCL, I owned three concurrent enterprise systems end to end — designing reusable frameworks, offline-first data layers, and native integrations through Method Channels and Win32. I shipped a Play Store app to 50K+ installs and a Bangla-first companion app with 127 automated tests, and published rj_form_engine and rj_safe_parser on pub.dev. 1,100+ competitive programming problems solved.",
     aboutHeading: ["Flutter is my craft,", "systems thinking is my edge."],
     focusAreas: [
       {
@@ -610,7 +663,7 @@ export const lensProfiles: Record<Lens, LensProfile> = {
       { label: "Flame", color: "#EF4444", accent: "#F87171" },
     ],
     stats: [
-      { value: "2+", label: "Years of Flutter in Prod", color: "rgb(var(--accent))" },
+      { value: "2", label: "Years of Flutter in Prod", color: "rgb(var(--accent))" },
       { value: "50K+", label: "App Downloads", color: "rgb(var(--emerald))" },
       { value: "3", label: "Platforms Shipped", color: "#8B5CF6" },
       { value: "127", label: "Tests in One App", color: "#F59E0B" },
@@ -652,6 +705,7 @@ export const lensProfiles: Record<Lens, LensProfile> = {
     },
     projectOrder: [
       "amar-babu",
+      "notice-101",
       "fieldops",
       "rj-form-engine",
       "codehorse",
@@ -662,6 +716,6 @@ export const lensProfiles: Record<Lens, LensProfile> = {
       "todo-springboot-nextjs",
       "virtual-bookshelf",
     ],
-    featuredProjects: ["amar-babu", "fieldops", "rj-form-engine", "codehorse"],
+    featuredProjects: ["amar-babu", "rj-form-engine", "codehorse"],
   },
 };

@@ -454,7 +454,7 @@ export default function FormApp() {
         <div className="ph-appbar-lead">
           <BackButton />
           <div className="fx-appbar-title">
-            <span className="fx-brand">Smart Gowala</span>
+            <span className="fx-brand">Agrotech</span>
             <span className="ph-appbar-title">Farm registration</span>
           </div>
         </div>
