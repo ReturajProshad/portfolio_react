@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, Github, Package, Smartphone, Building2, ShoppingBag, Layers, Database } from "lucide-react";
 import SectionWrapper, { SectionLabel, SectionHeading } from "@/components/SectionWrapper";
 import SpotlightCard from "@/components/SpotlightCard";
+import ProjectVideo from "@/components/ProjectVideo";
 import { useProfile } from "@/lib/roleLens";
 
 const typeIcon: Record<string, React.ReactNode> = {
@@ -133,6 +134,7 @@ export default function Projects() {
                   </div>
 
                   {/* Stats */}
+                  {project.video && <ProjectVideo youtubeId={project.video.youtubeId} title={project.video.title} />}
                   {project.stats && (
                     <div
                       className="grid gap-3 mb-4"

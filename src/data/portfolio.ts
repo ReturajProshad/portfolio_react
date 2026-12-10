@@ -234,6 +234,10 @@ export const projects = [
     links: {
       playstore: "https://play.google.com/store/apps/details?id=com.returaj.amarBabu",
     },
+    video: {
+      youtubeId: "QEOIQSv50WU",
+      title: "Amar Babu: Pregnancy Week by Week in Bangla",
+    },
     featured: true,
     type: "production",
     stats: [

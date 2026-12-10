@@ -71,4 +71,5 @@ Edit `src/data/portfolio.ts` — `personal`, `experiences`, `projects`, `openSou
 
 - **Current job:** set `current: true` on exactly one entry in `experiences`; the hero card shows it with its first two highlights.
 - **Assessments:** add `assessment: true` to a project to list it under Technical Assessments.
+- **Demo video:** add `video: { youtubeId, title }` to a featured project. On wide screens its card shows the thumbnail and loads the YouTube player (youtube-nocookie) only when clicked; phones skip it.
 - **Featured and order per role:** set `featuredProjects` and `projectOrder` in `lensProfiles.swe` and `lensProfiles.flutter`.

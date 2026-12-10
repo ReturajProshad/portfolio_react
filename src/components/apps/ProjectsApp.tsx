@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ExternalLink, Github, Package, Smartphone, Building2, ShoppingBag, Layers, Database } from "lucide-react";
 import SpotlightCard from "@/components/SpotlightCard";
+import ProjectVideo from "@/components/ProjectVideo";
 import { useProfile } from "@/lib/roleLens";
 
 const typeIcon: Record<string, React.ReactNode> = {
@@ -102,6 +103,7 @@ export default function ProjectsApp() {
                     <span className="text-accent text-xs mt-0.5 shrink-0">✦</span>
                     <p className="text-xs text-accent/80 font-medium">{project.achievement}</p>
                   </div>
+                  {project.video && <ProjectVideo youtubeId={project.video.youtubeId} title={project.video.title} />}
                   {project.stats && (
                     <div className="grid gap-2 mb-3" style={{ gridTemplateColumns: `repeat(${project.stats.length}, minmax(0, 1fr))` }}>
                       {project.stats.map(s => (
