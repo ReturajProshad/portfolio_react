@@ -15,7 +15,7 @@ const contacts = [
 export default function QuickInfo() {
   const { experiences } = useProfile();
   const current = experiences.find(e => e.current) || experiences[0];
-  const topHighlights = current.highlights.slice(0, 4);
+  const topHighlights = current.highlights.slice(0, 2);
 
   return (
     <motion.div

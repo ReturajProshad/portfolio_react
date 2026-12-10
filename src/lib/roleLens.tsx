@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, useMemo } from "react";
-import { experiences, projects, lensProfiles, type Lens, type LensProfile } from "@/data/portfolio";
+import { personal, experiences, projects, lensProfiles, type Lens, type LensProfile } from "@/data/portfolio";
 
 const RoleLensContext = createContext<Lens | null>(null);
 
@@ -19,7 +19,10 @@ export function RoleLensProvider({ children }: { children: React.ReactNode }) {
   const [lens, setLens] = useState<Lens>("swe");
 
   useEffect(() => {
-    setLens(parseLens(new URLSearchParams(window.location.search).get("role")));
+    const next = parseLens(new URLSearchParams(window.location.search).get("role"));
+    setLens(next);
+    // The tab title follows the role; the server-rendered default stays for crawlers.
+    if (next === "flutter") document.title = `${personal.fullName} — ${lensProfiles.flutter.role}`;
   }, []);
 
   return <RoleLensContext.Provider value={lens}>{children}</RoleLensContext.Provider>;
