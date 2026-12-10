@@ -31,6 +31,8 @@ export default function ProjectsApp() {
   const assessments = projects.filter(p => p.assessment);
   const featured = projects.filter(p => p.featured && !p.assessment);
   const rest = projects.filter(p => !p.featured && !p.assessment);
+  // With an odd count the first card spans the row, so no card sits alone.
+  const isWide = (count: number, i: number) => i === 0 && count % 2 === 1;
   const projectGroups = [
     { key: "featured", items: featured },
     { key: "assessments", items: assessments },
@@ -59,8 +61,7 @@ export default function ProjectsApp() {
             {group.items.map((project, i) => (
               <motion.div
                 key={project.id}
-                // With an odd count the first card spans the row, so no card sits alone.
-                className={i === 0 && group.items.length % 2 === 1 ? "md:col-span-2" : undefined}
+                className={isWide(group.items.length, i) ? "md:col-span-2" : undefined}
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.12, duration: 0.6 }}
@@ -98,36 +99,42 @@ export default function ProjectsApp() {
                       )}
                     </div>
                   </div>
-                  <p className="text-subtle text-sm leading-relaxed mb-3">{project.description}</p>
-                  <div className="flex items-start gap-2 p-2.5 rounded-xl bg-accent/5 border border-accent/15 mb-3">
-                    <span className="text-accent text-xs mt-0.5 shrink-0">✦</span>
-                    <p className="text-xs text-accent/80 font-medium">{project.achievement}</p>
-                  </div>
-                  {project.video && <ProjectVideo youtubeId={project.video.youtubeId} title={project.video.title} />}
-                  {project.stats && (
-                    <div className="grid gap-2 mb-3" style={{ gridTemplateColumns: `repeat(${project.stats.length}, minmax(0, 1fr))` }}>
-                      {project.stats.map(s => (
-                        <div key={s.label} className="text-center p-2 rounded-lg bg-surface/60 border border-border/60">
-                          <div className="font-display font-bold text-sm text-text">{s.value}</div>
-                          <div className="text-[10px] text-muted font-mono mt-0.5">{s.label}</div>
+                  {/* A wide card with a video puts the text left and the video right. */}
+                  <div className={project.video && isWide(group.items.length, i) ? "md:grid md:grid-cols-2 md:gap-6 md:items-start" : undefined}>
+                    <div>
+                      <p className="text-subtle text-sm leading-relaxed mb-3">{project.description}</p>
+                      <div className="flex items-start gap-2 p-2.5 rounded-xl bg-accent/5 border border-accent/15 mb-3">
+                        <span className="text-accent text-xs mt-0.5 shrink-0">✦</span>
+                        <p className="text-xs text-accent/80 font-medium">{project.achievement}</p>
+                      </div>
+                      {project.video && !isWide(group.items.length, i) && <ProjectVideo youtubeId={project.video.youtubeId} title={project.video.title} />}
+                      {project.stats && (
+                        <div className="grid gap-2 mb-3" style={{ gridTemplateColumns: `repeat(${project.stats.length}, minmax(0, 1fr))` }}>
+                          {project.stats.map(s => (
+                            <div key={s.label} className="text-center p-2 rounded-lg bg-surface/60 border border-border/60">
+                              <div className="font-display font-bold text-sm text-text">{s.value}</div>
+                              <div className="text-[10px] text-muted font-mono mt-0.5">{s.label}</div>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      )}
+                      {project.details && (
+                        <ul className="space-y-1 mb-3">
+                          {project.details.map((d, j) => (
+                            <li key={j} className="flex items-start gap-2 text-xs text-subtle">
+                              <span className="text-accent mt-1 shrink-0">·</span>
+                              <span>{d}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/60">
+                        {project.tags.map(tag => (
+                          <span key={tag} className="tag text-[11px]">{tag}</span>
+                        ))}
+                      </div>
                     </div>
-                  )}
-                  {project.details && (
-                    <ul className="space-y-1 mb-3">
-                      {project.details.map((d, j) => (
-                        <li key={j} className="flex items-start gap-2 text-xs text-subtle">
-                          <span className="text-accent mt-1 shrink-0">·</span>
-                          <span>{d}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/60">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="tag text-[11px]">{tag}</span>
-                    ))}
+                    {project.video && isWide(group.items.length, i) && <ProjectVideo youtubeId={project.video.youtubeId} title={project.video.title} />}
                   </div>
                 </SpotlightCard>
               </motion.div>
